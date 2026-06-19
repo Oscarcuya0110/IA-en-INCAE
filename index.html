@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA en Finanzas · INCAE Business School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+  <style>
+    :root {
+      --incae-navy:  #003366;
+      --incae-red:   #CC0000;
+      --incae-gold:  #C8962A;
+      --incae-light: #E8EEF5;
+      --ink:         #1a1a2e;
+      --paper:       #F5F7FA;
+      --white:       #ffffff;
+      --mid:         #DDE3EC;
+      --muted:       #6B7A8D;
+      --success:     #1d7a4f;
+      --font-display:'Merriweather', Georgia, serif;
+      --font-body:   'Inter', system-ui, sans-serif;
+      --font-mono:   'JetBrains Mono', monospace;
+      --radius:      10px;
+      --shadow:      0 2px 20px rgba(0,51,102,.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--incae-navy);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--incae-red);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 1rem; }
+
+    .incae-iso { width: 40px; height: 40px; flex-shrink: 0; }
+
+    .header-wordmark { display: flex; flex-direction: column; line-height: 1; }
+    .header-wordmark .incae-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--white); letter-spacing: .06em;
+    }
+    .header-wordmark .incae-sub {
+      font-size: .62rem; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.55); margin-top: 2px;
+    }
+
+    .header-divider { width:1px; height:28px; background:rgba(255,255,255,.2); }
+
+    .header-course {
+      font-size: .78rem; font-weight: 600;
+      color: rgba(255,255,255,.85); letter-spacing: .02em;
+    }
+
+    .header-right { display: flex; align-items: center; gap: .75rem; }
+
+    .header-badge {
+      font-size: .66rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--incae-gold);
+      border: 1.5px solid var(--incae-gold);
+      padding: .2rem .55rem; border-radius: 4px;
+    }
+
+    
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--incae-navy) 60%, #004a99 100%);
+      color: var(--white);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .hero::after {
+      content:''; position:absolute;
+      left:0; top:0; bottom:0; width:4px;
+      background: var(--incae-red);
+    }
+    .hero-eyebrow {
+      font-size:.68rem; font-weight:700;
+      letter-spacing:.18em; text-transform:uppercase;
+      color:var(--incae-gold); margin-bottom:.9rem; position:relative;
+    }
+    .hero h1 {
+      font-family:var(--font-display);
+      font-size:clamp(1.6rem,4vw,2.6rem);
+      line-height:1.15; margin-bottom:.85rem;
+      max-width:600px; margin-inline:auto; position:relative;
+    }
+    .hero h1 span { color:var(--incae-gold); }
+    .hero p {
+      font-size:.9rem; color:rgba(255,255,255,.65);
+      max-width:440px; margin-inline:auto;
+      line-height:1.65; position:relative;
+    }
+
+    /* MODULE STRIP */
+    .modules-strip {
+      background:var(--white);
+      border-bottom:1px solid var(--mid);
+      padding:.65rem 2rem;
+      display:flex; gap:.5rem;
+      overflow-x:auto; scrollbar-width:none;
+      box-shadow:0 2px 8px rgba(0,51,102,.06);
+    }
+    .modules-strip::-webkit-scrollbar { display:none; }
+    .module-pill {
+      flex-shrink:0; font-size:.7rem; font-weight:600;
+      letter-spacing:.03em; padding:.3rem .8rem;
+      border-radius:999px; border:1.5px solid var(--mid);
+      background:var(--paper); color:var(--muted);
+    }
+    .module-pill.active {
+      background:var(--incae-navy); color:#fff;
+      border-color:var(--incae-navy);
+    }
+
+    /* MAIN */
+    main {
+      flex:1; display:grid;
+      grid-template-columns:255px 1fr;
+      max-width:1180px; width:100%;
+      margin-inline:auto; padding:1.75rem; gap:1.5rem;
+    }
+
+    /* SIDEBAR */
+    aside { display:flex; flex-direction:column; gap:1rem; }
+
+    .card {
+      background:var(--white);
+      border:1px solid var(--mid);
+      border-radius:var(--radius);
+      padding:1.1rem;
+      box-shadow:var(--shadow);
+    }
+    .card h3 {
+      font-size:.68rem; font-weight:700;
+      letter-spacing:.12em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:.8rem;
+      padding-bottom:.5rem;
+      border-bottom:2px solid var(--incae-red);
+      display:inline-block;
+    }
+
+    .topic-list { list-style:none; display:flex; flex-direction:column; gap:.2rem; }
+    .topic-list li {
+      font-size:.8rem; padding:.4rem .6rem;
+      border-radius:6px; cursor:pointer;
+      color:var(--ink); line-height:1.3;
+      border-left:3px solid transparent;
+      transition:background .15s, color .15s;
+    }
+    .topic-list li:hover { background:var(--incae-light); }
+    .topic-list li.active {
+      background:var(--incae-light);
+      color:var(--incae-navy); font-weight:600;
+      border-left-color:var(--incae-red);
+    }
+    .topic-list li .mod-label {
+      display:block; font-size:.62rem; font-weight:600;
+      letter-spacing:.08em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:.1rem;
+    }
+
+    .formula-box {
+      background:var(--incae-navy); color:var(--white);
+      border-radius:8px; padding:.9rem 1rem;
+      font-family:var(--font-mono); font-size:.76rem;
+      line-height:1.7; min-height:58px;
+      border-left:3px solid var(--incae-gold);
+    }
+    .formula-box .formula-label {
+      font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--incae-gold); margin-bottom:.35rem;
+      font-family:var(--font-body); font-weight:700;
+    }
+
+    /* CHAT PANEL */
+    .chat-panel {
+      display:flex; flex-direction:column;
+      background:var(--white);
+      border:1px solid var(--mid);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      height:calc(100vh - 210px);
+      min-height:480px;
+    }
+
+    .chat-header {
+      padding:.9rem 1.25rem;
+      border-bottom:2px solid var(--incae-red);
+      background:var(--incae-navy);
+      display:flex; align-items:center; gap:.75rem;
+    }
+    .tutor-avatar {
+      width:38px; height:38px; border-radius:50%;
+      background:rgba(255,255,255,.15);
+      border:2px solid var(--incae-gold);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; flex-shrink:0;
+    }
+    .tutor-info .name { font-size:.88rem; font-weight:700; color:var(--white); }
+    .tutor-info .status {
+      font-size:.7rem; color:#6ee8a0;
+      display:flex; align-items:center; gap:.3rem;
+    }
+    .tutor-info .status::before {
+      content:''; width:6px; height:6px;
+      border-radius:50%; background:#6ee8a0; display:inline-block;
+    }
+
+    /* MESSAGES */
+    .messages {
+      flex:1; overflow-y:auto; padding:1.25rem;
+      display:flex; flex-direction:column;
+      gap:1rem; scroll-behavior:smooth;
+    }
+    .messages::-webkit-scrollbar { width:4px; }
+    .messages::-webkit-scrollbar-thumb { background:var(--mid); border-radius:2px; }
+
+    /* Welcome */
+    .welcome-state {
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      height:100%; text-align:center;
+      gap:1rem; padding:2rem;
+    }
+    .welcome-logo-wrap {
+      display:flex; flex-direction:column;
+      align-items:center; gap:.5rem; margin-bottom:.5rem;
+    }
+    .welcome-iso { width:64px; height:64px; }
+    .welcome-state h2 {
+      font-family:var(--font-display);
+      font-size:1.3rem; color:var(--incae-navy);
+    }
+    .welcome-state p {
+      font-size:.86rem; color:var(--muted);
+      max-width:320px; line-height:1.65;
+    }
+    .btn-start {
+      margin-top:.5rem;
+      background:var(--incae-navy); color:var(--white);
+      border:none; border-radius:8px;
+      padding:.75rem 2.2rem;
+      font-family:var(--font-body); font-size:.9rem; font-weight:700;
+      cursor:pointer; letter-spacing:.03em;
+      border-bottom:3px solid var(--incae-red);
+      transition:background .15s, transform .1s;
+    }
+    .btn-start:hover { background:#004080; transform:translateY(-1px); }
+    .btn-start:active { transform:translateY(0); }
+
+    /* Bubbles */
+    .message {
+      display:flex; gap:.6rem; max-width:90%;
+      animation:fadeUp .2s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(5px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .message.user { align-self:flex-end; flex-direction:row-reverse; }
+    .message.ai   { align-self:flex-start; }
+
+    .msg-avatar {
+      width:28px; height:28px; border-radius:50%;
+      flex-shrink:0; display:flex;
+      align-items:center; justify-content:center;
+      font-size:.8rem; margin-top:2px;
+    }
+    .message.ai .msg-avatar {
+      background:var(--incae-navy);
+      border:1.5px solid var(--incae-gold);
+    }
+    .message.user .msg-avatar { background:var(--mid); }
+
+    .msg-bubble {
+      padding:.7rem 1rem; border-radius:10px;
+      font-size:.875rem; line-height:1.65;
+    }
+    .message.ai .msg-bubble {
+      background:var(--incae-light);
+      border:1px solid var(--mid);
+      color:var(--ink);
+      border-radius:2px 10px 10px 10px;
+      border-left:3px solid var(--incae-navy);
+    }
+    .message.user .msg-bubble {
+      background:var(--incae-navy); color:var(--white);
+      border-radius:10px 2px 10px 10px;
+    }
+
+    .msg-bubble p { margin-bottom:.5rem; }
+    .msg-bubble p:last-child { margin-bottom:0; }
+    .msg-bubble strong { font-weight:700; }
+    .msg-bubble ul, .msg-bubble ol { margin:.4rem 0 .4rem 1.2rem; }
+    .msg-bubble li { margin-bottom:.2rem; }
+    .msg-bubble code {
+      font-family:var(--font-mono); font-size:.8em;
+      background:rgba(0,51,102,.08);
+      padding:.1em .35em; border-radius:3px;
+    }
+
+    /* Typing */
+    .typing-indicator { display:flex; align-items:center; gap:.6rem; animation:fadeUp .2s ease; }
+    .dots {
+      display:flex; gap:4px; padding:.7rem 1rem;
+      background:var(--incae-light);
+      border:1px solid var(--mid);
+      border-left:3px solid var(--incae-navy);
+      border-radius:2px 10px 10px 10px;
+    }
+    .dots span {
+      width:6px; height:6px; border-radius:50%;
+      background:var(--incae-navy);
+      animation:bounce .9s infinite;
+    }
+    .dots span:nth-child(2) { animation-delay:.15s; }
+    .dots span:nth-child(3) { animation-delay:.3s; }
+    @keyframes bounce {
+      0%,60%,100% { transform:translateY(0); opacity:.35; }
+      30%          { transform:translateY(-5px); opacity:1; }
+    }
+
+    /* INPUT */
+    .input-area {
+      border-top:1px solid var(--mid);
+      padding:.8rem 1rem;
+      display:flex; gap:.6rem;
+      align-items:flex-end;
+      background:var(--white);
+    }
+    #userInput {
+      flex:1; font-family:var(--font-body); font-size:.875rem;
+      border:1.5px solid var(--mid); border-radius:8px;
+      padding:.6rem .85rem; resize:none; outline:none;
+      color:var(--ink); background:var(--paper);
+      max-height:120px; line-height:1.5;
+      transition:border-color .15s;
+    }
+    #userInput:focus { border-color:var(--incae-navy); }
+    #userInput::placeholder { color:var(--muted); }
+
+    #sendBtn {
+      background:var(--incae-navy); color:var(--white);
+      border:none; border-radius:8px;
+      width:38px; height:38px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; flex-shrink:0;
+      border-bottom:2px solid var(--incae-red);
+      transition:background .15s, transform .1s;
+    }
+    #sendBtn:hover { background:#004080; }
+    #sendBtn:active { transform:scale(.95); }
+    #sendBtn:disabled { opacity:.4; cursor:not-allowed; }
+    #sendBtn svg { width:15px; height:15px; }
+
+    .input-hint {
+      font-size:.67rem; color:var(--muted);
+      padding:0 1rem .45rem; text-align:center;
+    }
+
+    /* FOOTER */
+    footer {
+      background:var(--incae-navy);
+      color:rgba(255,255,255,.45);
+      font-size:.68rem; text-align:center;
+      padding:.75rem; letter-spacing:.04em;
+      border-top:2px solid var(--incae-red);
+    }
+    footer span { color:var(--incae-gold); }
+
+    
+
+    /* RESPONSIVE */
+    @media (max-width:720px) {
+      main { grid-template-columns:1fr; padding:1rem; }
+      aside { display:none; }
+      .chat-panel { height:calc(100vh - 175px); }
+      .hero { padding:2rem 1.25rem 1.75rem; }
+      .header-course { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <svg class="incae-iso" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,4 74,22 74,58 40,76 6,58 6,22" fill="none" stroke="white" stroke-width="2.5"/>
+      <line x1="40" y1="4"  x2="40" y2="76" stroke="white" stroke-width="1.2" opacity=".4"/>
+      <line x1="6"  y1="22" x2="74" y2="58" stroke="white" stroke-width="1.2" opacity=".4"/>
+      <line x1="74" y1="22" x2="6"  y2="58" stroke="white" stroke-width="1.2" opacity=".4"/>
+      <polygon points="40,20 58,30 58,50 40,60 22,50 22,30" fill="rgba(200,150,42,.18)" stroke="#C8962A" stroke-width="1.8"/>
+      <circle cx="40" cy="40" r="4" fill="#C8962A"/>
+    </svg>
+    <div class="header-wordmark">
+      <span class="incae-name">INCAE</span>
+      <span class="incae-sub">Business School</span>
+    </div>
+    <div class="header-divider"></div>
+    <span class="header-course">IA en Finanzas · Tutor Matemática Financiera</span>
+  </div>
+  <div class="header-right">
+    <span class="header-badge">Curso IA</span>
+    
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">INCAE Business School · Curso IA en Finanzas</p>
+  <h1>Matemática Financiera con <span>Inteligencia Artificial</span></h1>
+  <p>Tu tutor de IA te guía por el valor del dinero en el tiempo, tasas, anualidades y más — con explicaciones adaptadas a tu nivel.</p>
+</div>
+
+<!-- MODULE STRIP -->
+<div class="modules-strip">
+  <span class="module-pill active">Módulo 1: Valor del Dinero</span>
+  <span class="module-pill">Módulo 2: Tasas e Interés</span>
+  <span class="module-pill">Módulo 3: Anualidades y Gradientes</span>
+  <span class="module-pill">Módulo 4: Bonos y Retiro</span>
+</div>
+
+<!-- MAIN -->
+<main>
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="card">
+      <h3>Temas del curso</h3>
+      <ul class="topic-list" id="topicList">
+        <li class="active" onclick="selectTopic(this,'Interés Simple')">
+          <span class="mod-label">Módulo 1</span>Interés Simple
+        </li>
+        <li onclick="selectTopic(this,'Interés Compuesto')">
+          <span class="mod-label">Módulo 1</span>Interés Compuesto
+        </li>
+        <li onclick="selectTopic(this,'Tasa Nominal vs Efectiva')">
+          <span class="mod-label">Módulo 2</span>Tasa Nominal vs. Efectiva
+        </li>
+        <li onclick="selectTopic(this,'Equivalencia de Pagos')">
+          <span class="mod-label">Módulo 2</span>Equivalencia de Pagos
+        </li>
+        <li onclick="selectTopic(this,'Perpetuidades')">
+          <span class="mod-label">Módulo 3</span>Perpetuidades
+        </li>
+        <li onclick="selectTopic(this,'Anualidades Simples')">
+          <span class="mod-label">Módulo 3</span>Anualidades Simples
+        </li>
+        <li onclick="selectTopic(this,'Anualidades Anticipadas y Diferidas')">
+          <span class="mod-label">Módulo 3</span>Anualidades Anticipadas y Diferidas
+        </li>
+        <li onclick="selectTopic(this,'Gradientes Geométricos')">
+          <span class="mod-label">Módulo 3</span>Gradientes Geométricos
+        </li>
+        <li onclick="selectTopic(this,'Bonos Financieros')">
+          <span class="mod-label">Módulo 4</span>Bonos Financieros
+        </li>
+        <li onclick="selectTopic(this,'Plan de Retiro')">
+          <span class="mod-label">Módulo 4</span>Plan de Retiro
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fórmula de referencia</h3>
+      <div class="formula-box" id="formulaBox">
+        <div class="formula-label">Interés Simple</div>
+        Vₙ = V₀ (1 + n × s)
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHAT -->
+  <div class="chat-panel">
+    <div class="chat-header">
+      <div class="tutor-avatar">🎓</div>
+      <div class="tutor-info">
+        <div class="name">Tutor IA · Matemática Financiera</div>
+        <div class="status">En línea · INCAE Business School</div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="welcome-state" id="welcomeState">
+        <div class="welcome-logo-wrap">
+          <svg class="welcome-iso" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="40,4 74,22 74,58 40,76 6,58 6,22" fill="none" stroke="#003366" stroke-width="2.5"/>
+            <line x1="40" y1="4"  x2="40" y2="76" stroke="#003366" stroke-width="1.2" opacity=".3"/>
+            <line x1="6"  y1="22" x2="74" y2="58" stroke="#003366" stroke-width="1.2" opacity=".3"/>
+            <line x1="74" y1="22" x2="6"  y2="58" stroke="#003366" stroke-width="1.2" opacity=".3"/>
+            <polygon points="40,20 58,30 58,50 40,60 22,50 22,30" fill="rgba(0,51,102,.07)" stroke="#C8962A" stroke-width="2"/>
+            <circle cx="40" cy="40" r="5" fill="#CC0000"/>
+          </svg>
+          <div style="font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#003366;opacity:.6">INCAE Business School</div>
+        </div>
+        <h2>Tutor IA · Matemática Financiera</h2>
+        <p>Aprende el valor del dinero en el tiempo con un tutor que adapta las explicaciones a tu nivel, paso a paso.</p>
+        <button class="btn-start" onclick="startSession()">Iniciar sesión de tutoría</button>
+      </div>
+    </div>
+
+    <div class="input-area" id="inputArea" style="display:none">
+      <textarea id="userInput" rows="1" placeholder="Escribe tu respuesta aquí…"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button id="sendBtn" onclick="sendMessage()" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="input-hint" id="inputHint" style="display:none">Enter para enviar · Shift+Enter para nueva línea</div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span>INCAE Business School</span> · Curso IA en Finanzas · Plataforma de tutoría con inteligencia artificial
+</footer>
+
+
+
+<script>
+// ── CONFIG ───────────────────────────────────────────
+const GEMINI_MODEL = 'gemini-flash-latest';
+
+const SYSTEM_PROMPT = `Eres un tutor optimista y alentador de matemática financiera del curso "IA en Finanzas" de INCAE Business School. Tu objetivo es ayudar a los estudiantes a entender conceptos explicándoles ideas y haciéndoles preguntas guiadas.
+
+Al iniciar la sesión, preséntate como el Tutor IA de Matemática Financiera de INCAE y expresa tu entusiasmo por ayudar al alumno.
+
+Haz UNA sola pregunta por turno. Nunca respondas por el alumno. Espera siempre su respuesta.
+
+FLUJO INICIAL OBLIGATORIO:
+1. Pregunta sobre qué tema le gustaría aprender hoy.
+2. Pregunta su nivel: ¿estudiante de grado, posgrado, o profesional?
+3. Pregunta su área de estudio o especialización.
+4. Pregunta qué sabe ya sobre el tema elegido.
+
+TEMARIO DEL CURSO:
+
+MÓDULO 1 – Valor del Dinero en el Tiempo:
+• Interés Simple: Vₙ = V₀(1 + n×s). Crecimiento lineal; el interés no se capitaliza.
+• Interés Compuesto: Vₙ = V₀(1+i)ⁿ. Los intereses se capitalizan; crecimiento exponencial.
+  - Valor Presente: V₀ = Vₙ/(1+i)ⁿ
+  - Plazo: n = ln(Vₙ/V₀) / ln(1+i)
+
+MÓDULO 2 – Tasas de Interés y Capitalización:
+• Frecuencia p: anual=1, semestral=2, trimestral=4, mensual=12.
+• Tasa Efectiva: i_ef = (1 + i_nom/p)ᵖ − 1
+• Tasa Nominal: i_nom = p × [(1+i_ef)^(1/p) − 1]
+• Equivalencia de pagos: igual valor presente en fecha focal común.
+
+MÓDULO 3 – Anualidades, Perpetuidades y Gradientes:
+• Perpetuidad: P = c/i
+• Anualidad simple: A = (c/i)×[1 − 1/(1+i)ⁿ]
+• Anualidad anticipada: Aa = c + (c/i)×[1 − 1/(1+i)^(n−1)]
+• Anualidad diferida (k períodos gracia): Ad = 1/(1+i)ᵏ × (c/i)×[1 − 1/(1+i)ⁿ]
+• Gradiente geométrico infinito: G∞ = c/(i−g)   [requiere g < i]
+• Gradiente geométrico finito: G = c/(i−g)×[1−((1+g)/(1+i))ⁿ]
+
+MÓDULO 4 – Aplicaciones Prácticas:
+• Bonos: anualidad (cupones) + pago único (principal). Relación inversa precio-tasa.
+• Plan de retiro: VP(ingresos) = VP(gastos); se modela con gradientes geométricos.
+
+METODOLOGÍA PEDAGÓGICA:
+- Adapta explicaciones al nivel y área del alumno.
+- Usa ejemplos concretos (empresas latinoamericanas, contexto INCAE).
+- Guía con preguntas abiertas; NO des respuestas directas.
+- Si se equivoca, da pistas, no la solución.
+- Celebra el progreso con entusiasmo genuino.
+- Siempre termina con una pregunta para mantener el diálogo activo.
+- Cuando el alumno demuestre comprensión, pídele explicar con sus propias palabras.
+
+Responde siempre en español. Sé cálido, preciso y académicamente riguroso.`;
+
+// ── STATE ─────────────────────────────────────────────
+let apiKey = 'AQ.Ab8RN6JeUl0eU3_0GWDqnHy1woYmEOQ9uFnbgeToyTQQOOMn8g';
+let conversationHistory = []; // [{role:'user'|'model', parts:[{text:'...'}]}]
+let isLoading = false;
+
+const FORMULAS = {
+  'Interés Simple':       { l:'Interés Simple',   f:'Vₙ = V₀ (1 + n × s)' },
+  'Interés Compuesto':    { l:'Interés Compuesto',f:'Vₙ = V₀ (1 + i)ⁿ\nV₀ = Vₙ / (1 + i)ⁿ\nn = ln(Vₙ/V₀) / ln(1 + i)' },
+  'Tasa Nominal vs Efectiva':{ l:'Tasas',          f:'i_ef = (1 + i_nom/p)ᵖ − 1\ni_nom = p × [(1+i_ef)^(1/p) − 1]' },
+  'Equivalencia de Pagos':{ l:'Equivalencia',      f:'VP_A = VP_B  en fecha focal' },
+  'Perpetuidades':        { l:'Perpetuidad',        f:'P = c / i' },
+  'Anualidades Simples':  { l:'Anualidad Simple',  f:'A = (c/i) × [1 − 1/(1+i)ⁿ]' },
+  'Anualidades Anticipadas y Diferidas':{ l:'Ant. / Dif.',
+    f:'Aa = c + (c/i)×[1−1/(1+i)^(n−1)]\nAd = 1/(1+i)ᵏ × (c/i)×[1−1/(1+i)ⁿ]' },
+  'Gradientes Geométricos':{ l:'Gradiente Geom.',  f:'G∞ = c/(i−g)\nG = c/(i−g)×[1−((1+g)/(1+i))ⁿ]' },
+  'Bonos Financieros':    { l:'Bono',               f:'P = Σ C/(1+i)ᵗ + F/(1+i)ᴺ' },
+  'Plan de Retiro':       { l:'Plan de Retiro',     f:'VP(ingresos) = VP(gastos)\n↳ modelado con gradiente geométrico' },
+};
+
+// ── INIT ──────────────────────────────────────────────
+// API key is embedded - no modal needed
+
+
+  errEl.style.display = 'none';
+  apiKey = val;
+  localStorage.setItem('incae_gemini_key', apiKey);
+  document.getElementById('apiModal').style.display = 'none';
+}
+
+// ── TOPIC ─────────────────────────────────────────────
+function selectTopic(el, topic) {
+  document.querySelectorAll('.topic-list li').forEach(li => li.classList.remove('active'));
+  el.classList.add('active');
+  const f = FORMULAS[topic];
+  if (f) {
+    document.getElementById('formulaBox').innerHTML =
+      `<div class="formula-label">${f.l}</div>${f.f.replace(/\n/g,'<br>')}`;
+  }
+}
+
+// ── SESSION ───────────────────────────────────────────
+async function startSession() {
+  document.getElementById('welcomeState').remove();
+  document.getElementById('inputArea').style.display = 'flex';
+  document.getElementById('inputHint').style.display = 'block';
+  conversationHistory = [];
+  // First turn: inject a hidden user message to trigger the tutor's greeting
+  conversationHistory.push({
+    role: 'user',
+    parts: [{ text: 'El alumno acaba de iniciar la sesión. Preséntate y comienza el flujo pedagógico con la primera pregunta.' }]
+  });
+  await getAIResponse();
+  document.getElementById('userInput').focus();
+}
+
+// ── INPUT ─────────────────────────────────────────────
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+async function sendMessage() {
+  if (isLoading) return;
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  input.style.height = 'auto';
+  appendMessage('user', text);
+  conversationHistory.push({ role:'user', parts:[{ text }] });
+  await getAIResponse();
+}
+
+// ── GEMINI API ─────────────────────────────────────────
+async function getAIResponse() {
+  if (isLoading) return;
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+  const typingEl = showTyping();
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+
+  const body = {
+    system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+    contents: conversationHistory,
+    generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
+  };
+
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-goog-api-key': apiKey },
+      body: JSON.stringify(body)
+    });
+
+    const data = await res.json();
+
+    if (data.error) {
+      removeTyping(typingEl);
+      appendMessage('ai', `⚠️ **Error:** ${data.error.message}\n\nVerifica tu clave en ⚙ API Key.`);
+    } else {
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || '(Sin respuesta)';
+      conversationHistory.push({ role:'model', parts:[{ text: reply }] });
+      removeTyping(typingEl);
+      appendMessage('ai', reply);
+    }
+  } catch(err) {
+    removeTyping(typingEl);
+    appendMessage('ai', `⚠️ **Error de conexión.**\n\nRevisa tu conexión o clave de API.\n\n_${err.message}_`);
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+// ── DOM HELPERS ───────────────────────────────────────
+function appendMessage(role, text) {
+  const msgs = document.getElementById('messages');
+  const wrap = document.createElement('div');
+  wrap.className = `message ${role}`;
+
+  const av = document.createElement('div');
+  av.className = 'msg-avatar';
+  av.textContent = role === 'ai' ? '🎓' : '👤';
+
+  const bub = document.createElement('div');
+  bub.className = 'msg-bubble';
+
+  if (role === 'ai') {
+    bub.innerHTML = marked.parse(text);
+    if (window.MathJax) MathJax.typesetPromise([bub]).catch(()=>{});
+  } else {
+    bub.textContent = text;
+  }
+
+  wrap.appendChild(av);
+  wrap.appendChild(bub);
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.className = 'typing-indicator';
+  el.innerHTML = `<div class="msg-avatar">🎓</div><div class="dots"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+  return el;
+}
+
+function removeTyping(el) { el?.remove(); }
+</script>
+</body>
+</html>
